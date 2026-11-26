@@ -1,208 +1,125 @@
+# Echora
 
-# Echora — Análise de Sentimento de Feedback Escolar
+![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white) ![React](https://img.shields.io/badge/React-18-149ECA?logo=react&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white) [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](LICENSE)
 
-![Python Version](https://img.shields.io/badge/Python-3.10%2B-blue)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.95+-green)
-![React](https://img.shields.io/badge/React-18-blue)
-![License](https://img.shields.io/badge/license-MIT-lightgrey)
+**Feedback para compreender e melhorar a experiência educacional.**
 
-## Visão Geral
+[Aplicação](https://echora.caueti.com) · [Modelo de sentimento](https://github.com/caueshaze/bertimbau-onnx-pipeline) · [Implantação e operação](docs/DEPLOYMENT.md)
 
-O **Echora** é uma plataforma que transforma feedbacks textuais de alunos, professores e gestores em **análises de sentimento** e **resumos empáticos automáticos**, oferecendo uma visão clara e humanizada sobre o ambiente escolar.
+## Sobre
 
-Desenvolvido com **FastAPI**, **React**, **Transformers ONNX** e o modelo **Gemma 2B IT**, o projeto combina **Machine Learning**, **Processamento de Linguagem Natural (PLN)** e **design empático** para apoiar decisões pedagógicas com base em dados reais e claro, linguagem humana.
+O Echora é uma plataforma de feedback acadêmico que reúne relatos textuais, análise de sentimento e ferramentas de apoio à interpretação. Seu objetivo é ajudar estudantes, professores e gestores a compreender percepções sobre o ambiente educacional e identificar oportunidades de melhoria.
 
-Este projeto foi concebido com foco em uma aplicação prática universitária, integrando conceitos essenciais de **Processamento de Linguagem Natural (PLN)**, **Machine Learning** e **Desenvolvimento Web**.
+O projeto tem origem acadêmica e está em desenvolvimento. Seus resultados analíticos apoiam a leitura humana: não substituem avaliação contextual nem devem fundamentar decisões automáticas sobre pessoas.
 
-## Objetivos
+## Funcionalidades
 
--   Classificar automaticamente feedbacks como **positivos**, **neutros** ou **negativos**.
-    
--   Gerar **resumos personalizados** (via LLM) para alunos, professores e gestores.
-    
--   Fornecer uma **visualização interativa** dos sentimentos e tendências no dashboard React.
-    
--   Reduzir o tempo de análise de relatórios manuais e tornar o acompanhamento educacional mais humano e rápido.
+- **Feedback acadêmico:** envio e consulta de relatos sobre pessoas, turmas e disciplinas, conforme o papel e as associações do usuário.
+- **Análise de sentimento:** classificação de relatos como positivos, neutros ou negativos, com mecanismo local ou integração remota configurável e alternativa heurística.
+- **Painel de gestão:** consulta de feedbacks, indicadores agregados e alertas, respeitando os filtros e permissões implementados.
+- **Maya:** geração de resumos e perguntas contextualizadas sobre análises, com histórico e controle de uso.
+- **Gestão acadêmica:** administração de usuários, instituições, turmas, disciplinas e atribuições docentes.
+- **Privacidade e segurança:** criptografia de conteúdo, sessões revogáveis, controles de acesso e proteção da identidade em feedbacks anônimos.
 
+## Maya e análise de sentimento
 
-##  Tecnologias Utilizadas
+A Maya auxilia na leitura dos relatos e na interpretação de resultados. A configuração padrão utiliza um serviço compatível com a API da OpenAI; existe também um caminho local alternativo para geração de resumos. O recurso de perguntas depende da configuração e disponibilidade do provedor compatível.
 
-###  Backend (API)
+Para sentimento, o projeto oferece inferência ONNX local e integração remota configurável. Na ausência ou falha do mecanismo disponível, utiliza uma heurística. O [pipeline BERTimbau ONNX](https://github.com/caueshaze/bertimbau-onnx-pipeline) é um projeto complementar para treinamento e exportação de artefatos compatíveis. A classificação automática e os resumos podem conter erros e exigem interpretação humana.
 
--   **Python 3.12+**
-    
--   **FastAPI** — Estrutura assíncrona de alta performance.
-    
--   **ONNXRuntime** — Execução do modelo BERT para classificação local.
-    
--   **Transformers (Hugging Face)** — Tokenização e compatibilidade com modelos.
-    
--   **Gemma 2B IT (Google)** — Geração de resumos empáticos.
-    
--   **SQLite / SQLAlchemy** — Banco de dados leve e integrado.
-    
--   **Pydantic v2 + pydantic-settings** — Validação e configuração baseada em `.env`.
-    
+## Arquitetura
 
-### Frontend (Interface)
+| Camada | Tecnologias e responsabilidades |
+| --- | --- |
+| Interface | React, TypeScript, Vite e Tailwind CSS |
+| API e domínio | Python, FastAPI, Pydantic e SQLAlchemy |
+| Persistência | SQLite para desenvolvimento; PostgreSQL e Alembic na configuração de implantação |
+| Análise | ONNX Runtime, integração remota de sentimento e provedor de geração de texto configurável |
+| Infraestrutura | Docker Compose, Redis e Caddy nas configurações de implantação |
 
--   **React 18 + Vite** — Interface modular e reativa.
-    
--   **TailwindCSS** — Estilização limpa e responsiva.
-    
--   **Shadcn/UI + Lucide Icons** — Componentes e ícones modernos.
-    
--   **Axios / Fetch API** — Comunicação com o backend.
-    
+A presença de configurações e scripts no repositório não demonstra, por si só, o estado de qualquer instalação em operação.
 
-### Infraestrutura e Dev
+## Segurança e privacidade
 
--   **Uvicorn** — Servidor ASGI de desenvolvimento.
-    
--   **GitHub + GitIgnore otimizado** — Controle de versão seguro.
-    
--   **Virtual Env + npm** — Isolamento total entre ambientes.
+O código inclui mecanismos de criptografia de feedbacks e conteúdo da Maya, autenticação com sessões revogáveis e rotação de refresh tokens, controle de acesso por papel e escopo, limitação de requisições e auditoria administrativa. Há um fluxo específico de identificação excepcional de autoria anônima com permissões separadas, aprovação por outra pessoa, validade limitada e uso único.
 
-## Estrutura do Projeto
+As ferramentas de implantação incluem backup PostgreSQL criptografado e procedimento de restauração isolada. Sua existência não substitui a validação da configuração, dos privilégios e da recuperação no ambiente utilizado.
 
-```
-Echora/
-├── backend/
-│   ├── app/
-│   │   ├── api/                 # Rotas FastAPI (auth, feedback, resumo, admin)
-│   │   ├── core/                # Config, LLM, Sentiment Analyzer
-│   │   ├── models/              # ORM + Esquemas Pydantic
-│   │   └── main.py              # Factory da aplicação FastAPI
-│   └── requirements.txt
-│
-├── models/
-│   ├── bert/                    # Modelo de sentimento (ONNX + tokenizer)
-│   └── gemma/                   # Modelo de resumo empático (LLM)
-│
-├── frontend/
-│   ├── src/
-│   │   ├── pages/               # Páginas (Gestor, Professor, Aluno)
-│   │   ├── components/          # Componentes reutilizáveis (modulares)
-│   │   └── hooks/               # Hooks de API e estado
-│   └── package.json
-│
-├── .env.example
-├── .gitignore
-└── README.md
+A ocultação de identificadores diretos não garante anonimato absoluto: o próprio conteúdo do relato e seu contexto podem permitir identificação indireta. Integrações externas, quando habilitadas, exigem atenção à configuração e aos dados enviados.
+
+## Estrutura do repositório
+
+```text
+echora/
+├── backend/       # API, domínio, persistência e testes
+├── frontend/      # Aplicação web React
+├── migrations/    # Migrações Alembic
+├── deploy/        # Configurações de implantação e backup
+├── scripts/       # Ferramentas administrativas e operacionais
+├── models/        # Diretório para artefatos de modelos
+└── docs/          # Documentação complementar
 ```
 
-## Como Rodar Localmente
+## Desenvolvimento local
 
-### 1. Clonar o repositório
+### Pré-requisitos
+
+- Python 3.12 ou superior e suporte a ambientes virtuais.
+- Node.js 20 ou superior e npm 9 ou superior.
+- Acesso a um provedor de geração de texto, caso queira exercitar resumos com a configuração padrão. A execução local da interface e da API não exige uma chamada ao provedor na inicialização.
+
+### 1. Obter o código e instalar o backend
+
 ```bash
-git clone https://github.com/SEU-USUARIO/Echora.git
-cd Echora
-```
-
-### 2. Criar ambiente virtual e instalar dependências
-```bash
-python -m venv .venv
-# Linux/macOS
+git clone https://github.com/caueshaze/echora.git
+cd echora
+python3 -m venv .venv
 source .venv/bin/activate
-# Windows
-.venv\Scripts\activate
-
 pip install -r requirements.txt
 ```
 
-### 3. Baixar os modelos
+No Windows, ative o ambiente virtual com `.venv\Scripts\activate` no prompt de comando ou `.venv\Scripts\Activate.ps1` no PowerShell.
 
-#### Modelo utilizado
+### 2. Configurar o ambiente
 
-O modelo de classificação inicial é baseado no [**bertimbau-onnx-pipeline**](https://github.com/caueshaze/bertimbau-onnx-pipeline) um projeto complementar desenvolvido por mim para:
--   Treinar o modelo BERTimbau em datasets rotulados de feedback educacional.
-    
--   Exportar o modelo para **ONNX Runtime**, otimizando inferência em CPU.
-    
--   Gerar os artefatos (`model.onnx` e `tokenizer/`) consumidos pelo Echora.
-    
-> O repositório de treinamento inclui scripts de conversão, avaliação e validação cruzada — além de suporte a exportação com `onnxruntime-tools`
-
-Já o modelo de sumário pode ser encontrado em https://huggingface.co/google/gemma-2b-it
+Use `.env.dev.example` como referência para um arquivo `.env.dev` local. Se já existir um arquivo de configuração, revise-o antes de alterá-lo. O exemplo utiliza SQLite e valores de desenvolvimento; não use suas chaves de exemplo em produção nem publique credenciais.
 
 ```bash
-Coloque seus modelos na pasta `models/`
-models/bert/model.onnx
-models/bert/tokenizer/
-models/gemma-2b-it
+cp .env.dev.example .env.dev
 ```
 
-### 4. Rodar a API
+Revise `SECRET_KEY`, `DATABASE_URL`, origens CORS e os parâmetros de modelos. Para usar a Maya com o provedor padrão, configure `OPENAI_API_KEY`; a geração de resumos e perguntas pode transmitir dados ao provedor e gerar custos. A configuração `SENTIMENT_MODEL_PATH` aponta para `models/model.onnx` no exemplo. O modelo ONNX e seus arquivos de tokenização precisam ser obtidos separadamente quando essa opção for utilizada; sem um modelo ou serviço disponível, a classificação recorre à heurística.
+
+### 3. Iniciar API e interface
+
 ```bash
 uvicorn backend.app.main:app --reload
 ```
-A API estará disponível em: [http://localhost:8000/docs](http://localhost:8000/docs)
 
-## Como Rodar o Frontend
+A documentação interativa da API fica em [localhost:8000/docs](http://localhost:8000/docs). Em outro terminal:
+
 ```bash
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
-O site estará disponível em: [http://localhost:5173/](http://localhost:5173/)
 
-## Pipeline Inteligente
+A interface de desenvolvimento fica em [localhost:5173](http://localhost:5173). Para login, é necessária uma conta provisionada no banco correspondente. O utilitário `scripts/bootstrap_admin.py` provisiona o primeiro administrador em PostgreSQL mediante conexão de operador e senha interativa; confira seus requisitos e o ambiente antes de executá-lo.
 
-### Etapa 1 — Classificação (BERT ONNX)
+### Verificações
 
-Cada feedback é tokenizado e passado por um modelo ONNX compatível com BERT, retornando:
+O frontend oferece testes com `npm test` e compilação com `npm run build`, executados no diretório `frontend/`. Os testes do backend estão em `backend/tests/`; alguns exigem PostgreSQL, Redis ou infraestrutura descartável específica e podem ser ignorados quando esses ambientes não estão configurados. Execute-os somente com banco de teste isolado, configurações próprias de teste e integrações externas simuladas. Testes locais não certificam implantação ou recuperação de dados.
 
--   **positivo**
-    
--   **neutro**
-    
--   **negativo**
-    
+## Implantação e operação
 
-Se o modelo não estiver disponível, o sistema recorre a uma heurística linguística leve.
+Consulte [implantação e operação](docs/DEPLOYMENT.md) para as orientações existentes sobre infraestrutura, backups e o corte HMAC da Maya. Ajustes em bancos e ambientes operacionais exigem planejamento e validação próprios.
 
-###  Etapa 2 — Síntese Empática (LLM Gemma 2B IT)
+## Estado e origem
 
-Com base nos feedbacks e no papel (aluno, professor, gestor), o modelo gera uma **mensagem personalizada e humana**, simulando uma mentora chamada _Maya_:
+O Echora está em desenvolvimento, com revisão contínua de arquitetura, privacidade e validação. O projeto tem origem acadêmica na área de Gestão da Tecnologia da Informação e busca aplicar engenharia de software e processamento de linguagem ao contexto educacional.
 
-> “Olá Jorge, aprender é um processo que exige esforço e dedicação...”
+Desenvolvido pela equipe Echora. [Cauê no GitHub](https://github.com/caueshaze).
 
-O texto é pós-processado para remover termos proibidos e manter o tom acolhedor e natural.
+## Licença
 
-##  Painel do Gestor
-
-A página do gestor (em React) exibe:
-
--   Indicadores agregados de sentimento.
-    
--   Últimos feedbacks de cada turma.
-    
--   Mensagens geradas pelo LLM.
-    
--   Filtros por escola, disciplina e período.
-
-##
-## ⚠️ Avisos
-
--   **Privacidade:** dados e feedbacks devem ser anonimizados.
-    
--   **Modelos:** não envie arquivos `.onnx`, `.bin` ou `.pt` ao GitHub (veja `.gitignore`).
-    
--   **Uso Educacional:** protótipo acadêmico, não pronto para produção.
-## Implantação segura
-
-Os modelos em `deploy/` exigem revisão dos domínios, caminhos, certificados, Redis, firewall e privilégios antes do uso. Compile o frontend com `VITE_API_BASE_URL=""` para servir a API na mesma origem; configure `ECHORA_HOST` e `ECHORA_FRONTEND_ROOT` no Caddy. Execute o backup criptografado como tarefa agendada e teste a restauração e a chave de descriptografia fora do servidor.
-
-### Corte HMAC v2 da Maya
-
-O procedimento administrativo é `python -m scripts.migrate_maya_hmac_production` e exige a URL explícita `ECHORA_MAYA_HMAC_ADMIN_DATABASE_URL`, nunca `echora_app`, além de `ECHORA_MAYA_HMAC_PRODUCTION_APPROVAL=YES` e `--confirm-production`. Execute uma fase por vez, sempre com confirmação do resultado:
-
-1. aplicar as migrations Alembic e validar a revisão;
-2. aplicar `deploy/postgres-grants.sql` com o usuário de migração, sem conceder propriedade a `echora_app`;
-3. manter `MAYA_IDEMPOTENCY_WRITE_VERSION=legacy-v1` e executar `initialize`;
-4. publicar o backend compatível, validar readiness e rotas;
-5. trocar a escrita para `hmac-v2` e validar o readiness;
-6. executar `backfill`;
-7. executar `barrier` somente após o backfill concluir sem digests legados.
-
-O executor não aplica migrations ou grants e não possui modo combinado. Cada fase é transacional; falhas abortam a transação. O rollback após a primeira escrita `hmac-v2` ou após o backfill não é obtido apenas revertendo a variável de ambiente: seguir o plano operacional de restauração validado.
+Distribuído sob a [Licença MIT](LICENSE).

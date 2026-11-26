@@ -84,6 +84,9 @@ frontend/.env.*
 *.mdown
 *.rst
 docs/
+!/docs/
+/docs/*
+!/docs/DEPLOYMENT.md
 deploy/OPERACAO.txt
 migrations/README
 
