@@ -101,5 +101,6 @@ migrations/README
 *.tmp
 *.old
 *.orig
-
+ODT/
+AGENTS.md
 deploy/compose.env
